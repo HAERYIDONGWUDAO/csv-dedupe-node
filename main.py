@@ -13,7 +13,7 @@ const lines = readFileSync(`/input/${input}`, 'utf8').split('\\n');
 if (lines.at(-1) === '') lines.pop(); // ignore one trailing empty line
 
 const seen = new Set();
-const kept = [lines[0]]; // header, printed once unchanged
+const kept = lines.length ? [lines[0]] : []; // header, printed once unchanged
 for (let i = 1; i < lines.length; i++) {
   const row = lines[i];
   if (!seen.has(row)) {
